@@ -1,10 +1,16 @@
 # İş Başvuru Asistanı
 
-Windows’ta ilanları takip etmek, kısa liste oluşturmak ve seçtiğin pozisyona göre CV hazırlamak için Türkçe bir araç. Claude Code veya Codex ile birlikte çalışır. Yalnızca ilan taramak için yapay zekâ hesabı gerekmez.
+Windows ve macOS’ta ilanları takip etmek, kısa liste oluşturmak ve seçtiğin pozisyona göre CV hazırlamak için Türkçe bir araç. Claude Code veya Codex ile birlikte çalışır. Yalnızca ilan taramak için yapay zekâ hesabı gerekmez.
 
-**[Windows paketini indir](https://github.com/eyupgulcu/is-basvuru-asistani/releases/latest/download/is-basvuru-asistani-windows.zip)** · [Kurulum ve kaldırma](BASLA.txt) · [Skill](is-basvuru/SKILL.md)
+**[Windows paketini indir](https://github.com/eyupgulcu/is-basvuru-asistani/releases/latest/download/is-basvuru-asistani-windows.zip)** · **[Mac paketini indir](https://github.com/eyupgulcu/is-basvuru-asistani/releases/latest/download/is-basvuru-asistani-macos.zip)**
 
-## Kurulum
+[Windows kılavuzu](BASLA.txt) · [Mac kılavuzu](MAC.md) · [Skill](is-basvuru/SKILL.md)
+
+## Mac kurulumu
+
+ZIP’i aç. Terminal’de paket klasörüne geçip `bash KUR.command` çalıştır. Kurulumdan sonra `bash SIMDI-TARA.command` ile ilk listeyi oluşturabilirsin. [Adım adım kurulum ve kaldırma](MAC.md).
+
+## Windows kurulumu
 
 1. Windows 10/11 x64 üzerinde ZIP’i kalıcı bir klasöre çıkar. Kurulum dosyalarını incele ve `KUR.cmd` dosyasını aç. Kurulum internet erişimi gerektirir.
 2. Şehir ve aradığın rolleri gir. İlk denemede Türkiye için `A`, Türkiye ve uzaktan işler için `AB` seç.
@@ -13,6 +19,8 @@ Windows’ta ilanları takip etmek, kısa liste oluşturmak ve seçtiğin pozisy
 5. `veri/facts.md` içine deneyimlerini yaz. Ajanı yeniden başlat ve paket klasöründe şu mesajla dene.
 
 > eyupgulcu-is skillini kullan. Son listeden profilime uyan üç ilanı gerekçeleriyle göster. Seçtiğim rol için bir CV taslağı hazırla. Henüz form doldurma, dosya yükleme veya başvuru gönderme.
+
+Mac’te de aynı ilk mesajı kullanabilirsin.
 
 ## Nasıl çalışır?
 
@@ -23,7 +31,7 @@ Windows’ta ilanları takip etmek, kısa liste oluşturmak ve seçtiğin pozisy
 
 ## Kontrol ve gizlilik
 
-`TEST.cmd` yerel örnek formu ve PDF akışını dener. `KALDIR.cmd` görevi ve erişilebilen ajan bağlantılarını kaldırır. Kişisel dosyalar korunur.
+`TEST.cmd` yerel örnek formu ve PDF akışını dener. `KALDIR.cmd` görevi ve erişilebilen ajan bağlantılarını kaldırır. Kişisel dosyalar korunur. Mac’te aynı işlemler için `bash TEST.command` ve `bash KALDIR.command` kullan.
 
 **Kurulmuş klasörü paylaşma.** CV, takip kayıtları ve tarayıcı oturumu `veri/` altında kalır. Ajanın okuyabildiği belgeler, seçtiğin yapay zekâ hizmeti tarafından işlenebilir. Her başvuruda CV ve yanıtları gözden geçir.
 
