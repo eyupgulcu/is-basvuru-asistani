@@ -1,0 +1,26 @@
+# Only distribution files. Never commit profiles or generated data.
+*
+!/.gitignore
+!/README.md
+!/BASLA.txt
+!/KUR.cmd
+!/KALDIR.cmd
+!/TEST.cmd
+!/SIMDI-TARA.cmd
+!/kur.ps1
+!/profil.md
+!/requirements.txt
+!/is-basvuru/
+!/is-basvuru/SKILL.md
+!/is-basvuru/agents/
+!/is-basvuru/agents/openai.yaml
+!/is-basvuru/references/
+!/is-basvuru/references/baslangic.md
+!/is-basvuru/references/ornek.csv
+!/is-basvuru/scripts/
+!/is-basvuru/scripts/baslat.py
+!/is-basvuru/scripts/feed.py
+!/is-basvuru/scripts/kopru.py
+!/is-basvuru/scripts/puanla.py
+!/is-basvuru/scripts/tarama.py
+!/.gitattributes

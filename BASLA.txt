@@ -1,0 +1,27 @@
+eyupgulcu | Windows 10/11 x64 · İş başvuru sistemi
+
+İLK KURULUM
+1. ZIP’i kendine ait kalıcı, kısa bir yerel klasöre çıkar. Örneğin Belgeler altında eyupgulcu. ZIP içinden çalıştırma. İçeriğini kontrol et. Windows imza nedeniyle engellerse kaynağı doğruladıktan sonra ZIP Özellikler > Engellemeyi kaldır seçeneğiyle tekrar çıkar. Kurumsal politikaları değiştirme.
+2. KUR.cmd dosyasını aç. Komutlar açık kaynak metinlerdir. Gerekirse WinGet ile uv, sonra ayrı Python 3.12, sabit paketler, tarayıcı ve örnek test kurulur. İnternet gerekir. WinGet yoksa uv aracını https://docs.astral.sh/uv/getting-started/installation/ adresinden kurup tekrar dene. Klasörü taşımak bağlantıları bozar.
+3. Şehir ve virgülle ayrılmış rolleri seç. A Türkiye, B dünya uzaktan, C Avrupa, E Himalayas ve işverenlerin açık ilan panoları. AB ile başla. E daha uzun sürer ve Türkiye/Avrupa odaklı hazır filtreler içerir. Kıdemli, bazı zorunlu dil ve deneyim koşullarını eler. İleri düzey arama için is-basvuru/scripts/feed.py içindeki filtreleri incele. Her kaynağı kullanım koşullarına uygun kullan. Erişim, hız sınırı ve sıfır sonuç mümkündür.
+4. Ajan için Claude Code veya Codex CLI kurulu ve hesabında oturum açılmış olmalı. Kurulum 1, 2 veya 3 seçilince ilgili kullanıcıya eyupgulcu-is skill ve MCP bağlantısını ekler. 0 seçeneği ajan olmadan liste üretir. Eksik CLI için kurulum izin ister. Onaylarsan npm ile seçtiğin CLI ve gerekirse WinGet ile Node.js LTS kurulur. Tamamlanınca paket klasöründe Terminal açıp claude veya codex komutunu çalıştır. Giriş ekranındaki adımları kendin tamamla. Hesabın erişim, kota ve ücret şartları geçerlidir. CLI kuramadıysan veri/son.html içinden üç ilanı açıp metinlerini ve kişisel bilgileri temizlenmiş CV’ni bir sohbete ver. "Bu üç ilanı CV’mle karşılaştır, eksikleri göster ve en uyumlu rol için taslak hazırla. Hiçbir şey gönderme." Bu yöntemde tarayıcı köprüsü kullanılmaz. Bu paket hesap açmaz ve abonelik içermez. Ajanını tamamen kapatıp yeniden aç. Windows yerel CLI gerekir, WSL veya bulut oturumunda çalışmaz.
+5. Gece görevine E dersen 03.30’da yerel saatte kullanıcı oturumu açıkken çalışır. Uyuyan bilgisayarı uyandırmaz. Kaçan çalışmayı uygun olduğunda dener. İlk taramayı hemen başlatabilir veya SIMDI-TARA.cmd kullanabilirsin. veri/son.html kısa listedir. veri/feed altındaki CSV ve Markdown kaynak çıktıları, veri/gece.log işlem kaydı, veri/takip.csv başvuru geçmişidir. Bunları paylaşma. Yeni kayıt yoksa eski tarihli raporları da incele. Bir ilan kaybolmuşsa kaynak günlüklerini kontrol et.
+6. veri/facts.md dosyasını kendi bilgilerinle doldur. Ajan hesabına veya MCP aracına ilettiğin metinler seçtiğin yapay zekâ hizmeti tarafından işlenebilir. Kullanıcı oturumları yalnız paket içindeki veri/profil klasöründedir. Bu klasör özel kalsın. Kendi CV dosyanı veri içine PDF olarak koyabilirsin.
+
+İLK MESAJ
+eyupgulcu iş başvuru skillini kullan. Önce liste aracından üç ilan getir. Profilimle karşılaştır. Bir ilan seçince ayrı tarayıcıyı aç, giriş yapmamı bekle. CV taslağını göster. Henüz form doldurma, belge yükleme veya başvuru gönderme.
+
+TARAYICI
+Köprü Playwright ile yüklü Edge veya Chrome’u, gerekirse Chromium’u ayrı profilde açar. İlk girişleri sen yaparsın. Ajanın erişimi açık sayfanın metni, tam etiketli alanlar, tek PDF yükleme alanı ve onaylı düğmelerle sınırlı. Aynı anda bir ajan. Giriş, test, özel bileşenler, gömülü formlar ve izin kutuları elle işlem gerektirebilir. İnternet üzerinde açık bir kontrol portu kurulmaz. Düğmeye basmadan önce hedef URL’yi doğrula. Başvuru yetkisi vermeden gönderim yaptırma.
+
+GEMINI (İSTEĞE BAĞLI)
+Yerel sıralama API anahtarı gerektirmez. Otomatik ikinci yorum için kendi Gemini API hesabından eriştiğin model kodunu kurulumda yaz ve Windows kullanıcı ortam değişkeni EYUPGULCU_GEMINI_KEY olarak API anahtarını tanımla. Yeniden oturum aç. İstek ilk 25 ilanın şirket, başlık, konum ve hedef rollerini Google’a yollar, ücret doğabilir. CV veya form verisi gönderilmez. Bu sürüm orijinal Gemini CLI yerine API kullanır. Model kodunu boş bırakırsan Gemini çağrısı yapılmaz. HIMALAYAS_API_KEY tanımlıysa ilgili kaynakta kullanılır.
+
+AYARLAR VE SINIRLAR
+veri/ayarlar.json içinde roller, sehir, bolumler, saat_araligi, sorgu_siniri ve gemini değişir. JobSpy varsayılan 30 saate bakar. E kaynakları 14 güne bakabilir. İlk 30 sorgu uygulanır. Tüm rollerin kapsandığını kontrol et. Aynı şirket ve başlık farklı şehirlerde de tekilleşebilir. Yeni mezun AI/yazılım ve elektrik elektronik hedefleriyle tasarlandı. Özel rol eşleşmesine en az 3,5 okuma önceliği verilir. Puanlar başarı garantisi değildir. Excel’de açmadan harici CSV verisini kontrol et.
+
+KONTROL
+TEST.cmd internet başvurusu yapmadan örnek form, PDF ve veri/ornek.html testi çalıştırır. Claude Code için claude mcp list, Codex için codex mcp list ile eyupgulcu-is kaydına bak. MCP kaydı için komut satırı yerine masaüstü ayarı gerekiyorsa stdio komutu paket içindeki .venv\Scripts\python.exe, tek argüman is-basvuru\scripts\kopru.py dosyasının tam yolu. İkisi de mutlak yol olmalı.
+
+KALDIRMA
+Ajanı kapat, KALDIR.cmd çalıştır. Bu paketle kaydedilen zamanlamayı ve bulunan CLI bağlantılarını kaldırır. CLI yoksa sonradan claude mcp remove -s user eyupgulcu-is veya codex mcp remove eyupgulcu-is kullan. Kişisel verilerin ve kurulum dosyaların korunur. Yedek aldıktan sonra istersen paket klasörünü ve yalnız bu kuruluma ait kullanıcı dizinindeki .agents/skills/eyupgulcu-is ile .claude/skills/eyupgulcu-is klasörlerini kendin silebilirsin. Paylaşım için yalnız orijinal kapalı ZIP’i kullan.
