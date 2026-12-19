@@ -1,4 +1,4 @@
-import csv, datetime, os, sys, json, re, urllib.request, msvcrt, html
+import csv, datetime, os, sys, json, re, urllib.request, html
 from pathlib import Path
 import feed
 from puanla import score
@@ -56,7 +56,12 @@ def main():
         return
     with (DATA/'tarama.lock').open('a+b') as f:
         f.seek(0)
-        msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+        if os.name=='nt':
+            import msvcrt
+            msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(f,fcntl.LOCK_EX | fcntl.LOCK_NB)
         feed.A_TERMS=c['roller']
         feed.A_LOCS=[(x.strip()+', Türkiye',False) for x in c['sehir'].split(',') if x.strip()]
         feed.A2_TERMS=[]

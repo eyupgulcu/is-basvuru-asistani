@@ -1,0 +1,20 @@
+name: macOS test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install and exercise offline demo
+        run: |
+          bash KUR.command --test
+          cd "$HOME/Library/Application Support/eyupgulcu-is"
+          .venv/bin/python is-basvuru/scripts/feed.py --selftest
+          .venv/bin/python -c 'import jobspy, fcntl, mcp'
+          test -s veri/ornek.html

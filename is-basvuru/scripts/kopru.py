@@ -28,7 +28,7 @@ async def browser(test=False):
     await close()
     pw=await async_playwright().start()
     opts=dict(headless=test,accept_downloads=False)
-    for channel in ('msedge','chrome',None):
+    for channel in ((None,) if sys.platform=='darwin' else ('msedge','chrome',None)):
         try:
             ctx=await pw.chromium.launch_persistent_context(str(DATA/('deneme-profili' if test else 'profil')),channel=channel,**opts)
             return ctx
@@ -113,10 +113,19 @@ async def cv_yukle(url:str,ad:str):
 @m.tool()
 async def dugme(url:str,metin:str):
     """Tam adlı düğmeye yerel kullanıcı onayından sonra basar. Son gönderim için açık izin gereklidir."""
-    import ctypes
+    import ctypes,subprocess
     btn=check(url).get_by_role('button',name=metin,exact=True)
     if await btn.count()!=1:raise ValueError('Tek bir düğme bulunamadı')
-    if ctypes.windll.user32.MessageBoxW(0,url+'\n\n'+metin+'\n\nBu işlem bilgi gönderebilir. Onaylıyor musunuz?','eyupgulcu · Başvuru',0x124)!=6:return 'İptal'
+    prompt=url+'\n\n'+metin+'\n\nBu işlem bilgi gönderebilir. Onaylıyor musunuz?'
+    if sys.platform=='darwin':
+        applescript="""on run argv
+set answer to display dialog (item 1 of argv) buttons {"İptal", "Onayla"} default button "İptal" cancel button "İptal" with title "eyupgulcu · Başvuru"
+return button returned of answer
+end run"""
+        result=subprocess.run(['/usr/bin/osascript','-e',applescript,prompt],capture_output=True,text=True)
+        if result.returncode or result.stdout.strip()!='Onayla':return 'İptal'
+    elif sys.platform!='win32' or ctypes.windll.user32.MessageBoxW(0,prompt,'eyupgulcu · Başvuru',0x124)!=6:return 'İptal'
+
     check(url)
     await btn.click(timeout=7000)
     return 'Tıklandı. Gönderim onayını ayrıca kontrol et.'

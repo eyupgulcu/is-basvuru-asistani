@@ -24,3 +24,12 @@
 !/is-basvuru/scripts/puanla.py
 !/is-basvuru/scripts/tarama.py
 !/.gitattributes
+!/KUR.command
+!/KALDIR.command
+!/SIMDI-TARA.command
+!/TEST.command
+!/is-basvuru/scripts/mac.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/macos.yml
+!/MAC.md
