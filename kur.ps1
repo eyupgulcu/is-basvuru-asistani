@@ -31,6 +31,12 @@ if($Mode -eq 'kaldir'){
     Write-Host "Görev ve erişilebilen bağlantılar kaldırıldı. Kişisel dosyalar ve skill klasörleri korunuyor. Bkz. BASLA.txt"
     exit
 }
+function Start-Asistan {
+    $agent=if($claude -and (Test-Path "$data\claude.ok")){$claude}elseif($codex -and (Test-Path "$data\codex.ok")){$codex}
+    if(!$agent){throw "Bağlı Claude Code veya Codex bulunamadı. Önce KUR.cmd dosyasını açıp 1, 2 veya 3 seçin."}
+    & $agent.Source "eyupgulcu-is skillini kullan ve beni adim adim yonlendir"
+}
+if($Mode -eq 'basla'){Start-Asistan;exit}
 if($Mode -eq 'tara'){Invoke-Checked $python @("$script\baslat.py","elle");exit}
 if($Mode -eq 'test'){Invoke-Checked $python @("$script\kopru.py","--test");Invoke-Checked $python @("$script\tarama.py","--demo");exit}
 Write-Host "eyupgulcu | İş başvuru sistemi" -ForegroundColor Magenta
@@ -49,7 +55,14 @@ if(!(Test-Path $python)){Invoke-Checked $uv.Source @("venv","--python","3.12",".
 Invoke-Checked $uv.Source @("pip","sync","--python",$python,"requirements.txt")
 New-Item -Force -ItemType Directory $data | Out-Null
 if(!(Test-Path "$data\facts.md")){Copy-Item "$root\profil.md" "$data\facts.md"}
-if(!(Test-Path "$data\ayarlar.json") -or (Read-Host "Ayarları yeniden seç? E/H") -eq 'e'){
+$targets=Read-Host "1 Claude Code, 2 Codex, 3 ikisi, 0 sadece tarama"
+if($targets -notin '0','1','2','3'){throw '0, 1, 2 veya 3 seçin'}
+if($targets -ne '0'){
+    # Şehir ve rolleri asistan ilk sohbette CV'den ve cevaplardan yazar.
+    if(!(Test-Path "$data\ayarlar.json")){
+        @{sehir="İstanbul";roller=@("AI engineer","junior software developer");bolumler="AB";saat_araligi=30;sorgu_siniri=30;gemini=""} | ConvertTo-Json | Set-Content -Encoding UTF8 "$data\ayarlar.json"
+    }
+}elseif(!(Test-Path "$data\ayarlar.json") -or (Read-Host "Ayarları yeniden seç? E/H") -eq 'e'){
     $city=Read-Host "Türkiye içi hedef şehir (Enter = İstanbul)"
     if(!$city){$city="İstanbul"}
     $roles=Read-Host "Virgülle ayırarak roller (Enter = AI engineer, junior software developer)"
@@ -67,8 +80,6 @@ if(!(Test-Path "$env:ProgramFiles\Google\Chrome\Application\chrome.exe") -and !(
 }
 Invoke-Checked $python @("$script\kopru.py","--test")
 Invoke-Checked $python @("$script\tarama.py","--demo")
-$targets=Read-Host "1 Claude Code, 2 Codex, 3 ikisi, 0 sadece tarama"
-if($targets -notin '0','1','2','3'){throw '0, 1, 2 veya 3 seçin'}
 $missing=@()
 if($targets -in '1','3' -and !$claude){$missing+='@anthropic-ai/claude-code'}
 if($targets -in '2','3' -and !$codex){$missing+='@openai/codex'}
@@ -116,5 +127,10 @@ if((Read-Host "Her gün 03.30 taraması kurulsun mu? E/H") -eq 'e'){
     Register-BasvuruTask $task "$root\.venv\Scripts\pythonw.exe" "$script\baslat.py"
     Write-Host "Görev hazır: $task"
 }
-Write-Host "veri\facts.md dosyasını doldurun. Ajanı yeniden başlatın. Test listesi veri\ornek.html."
+if(($targets -in '1','3' -and (Test-Path "$data\claude.ok")) -or ($targets -in '2','3' -and (Test-Path "$data\codex.ok"))){
+    Write-Host "Kurulum bitti. Asistan önce CV'ni ister, sonra ilanları tarar. Daha sonra açmak için BASLAT.cmd"
+    if((Read-Host "Asistan şimdi açılsın mı? E/H") -eq 'e'){Start-Asistan}
+    exit
+}
+Write-Host "Test listesi veri\ornek.html."
 if((Read-Host "Şimdi ilk taramayı yap? E/H") -eq 'e'){Invoke-Checked $python @("$script\baslat.py","elle")}

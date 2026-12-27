@@ -1,4 +1,4 @@
 interface:
   display_name: "eyupgulcu İş Başvurusu"
   short_description: "İlan tara, CV uyarla ve tarayıcıda başvuru hazırla"
-  default_prompt: "$eyupgulcu-is ile önce üç ilan seç, henüz başvuru gönderme."
+  default_prompt: "$eyupgulcu-is ile beni adım adım yönlendir."

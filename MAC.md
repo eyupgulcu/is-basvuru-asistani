@@ -4,15 +4,16 @@
 
 1. Terminal’i aç. `cd ` yazıp sonunda boşluk bırak, açtığın klasörü Terminal’e sürükle ve Enter’a bas.
 2. `bash KUR.command` çalıştır. Homebrew varsa kurucu eksik uv aracını onayla kurabilir. İkisi de yoksa önce [uv kur](https://docs.astral.sh/uv/getting-started/installation/). Kurucu Python 3.12, paketler ve Playwright Chromium’u indirir. macOS bir izin uyarısı verirse yalnızca kaynağını doğruladığın işlemleri onayla.
-3. Şehir ve hedef rollerini gir. İlk seferde AB seç. A Türkiye, B uzaktan işler, C Avrupa, E Himalayas ve açık işveren panolarıdır. Yalnız izin verilen kaynakları kullan. Tarama başarısı kaynakların erişilebilirliğine bağlıdır.
-4. İstersen Claude Code veya Codex için bağlantı kur. CLI eksikse kurucu npm ile yüklemeyi teklif eder. Node kurulu değilse Homebrew gerekebilir. Hesabında kendin oturum aç. Kurulumu tekrar çalıştırabilirsin. Sadece tarama için 0 seç.
+3. Claude Code, Codex veya yalnız tarama için seçim yap. Claude Code veya Codex seçersen şehir ve rolleri asistan ilk sohbette sorar. 0 seçersen kurulum sorar, ilk seferde AB gir. A Türkiye, B uzaktan işler, C Avrupa, E Himalayas ve açık işveren panolarıdır. Yalnız izin verilen kaynakları kullan. Tarama başarısı kaynakların erişilebilirliğine bağlıdır.
+4. Seçtiğin CLI eksikse kurucu npm ile yüklemeyi teklif eder. Node kurulu değilse Homebrew gerekebilir. Hesabında kendin oturum aç. Kurulumu tekrar çalıştırabilirsin.
 5. İstersen günlük 03.30 yerel taramasına onay ver. Makine açık ve kullanıcı oturumu etkin olmalı. macOS uyku veya kapalı olma nedeniyle çalışmayı erteleyebilir veya kaçırabilir. Gece görevi asla form doldurmaz ve göndermez.
-6. Açılan veri klasöründe `facts.md` dosyasını doldur. İlk taramadan sonra `son.html` dosyasını aç. Başvuru asistanını yeniden başlat ve [ilk mesajı](README.md) kullan.
+6. "Asistan şimdi açılsın mı?" sorusuna `E` de. Asistan önce CV’ni ister, yoksa sorular sorar, sonra ilanları tarayıp puanlar. Prompt yazman gerekmez. [İlk açılışta ne olur](README.md#ilk-açılışta-ne-olur). Yalnız tarama modunda açılan klasörde `son.html` dosyasına bak.
 
 ## Komutlar
 
 ZIP’ten çıkan klasörde şu komutları çalıştırabilirsin.
 
+- `bash BASLAT.command` asistanı açar ve kaldığın yerden yönlendirir.
 - `bash SIMDI-TARA.command` hemen tarar.
 - `bash TEST.command` örnek formu doldurur, PDF üretir ve sahte forma yükler. İşverene göndermez.
 - `open "$HOME/Library/Application Support/eyupgulcu-is/veri"` profil ve raporlarını açar.

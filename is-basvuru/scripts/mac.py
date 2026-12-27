@@ -51,14 +51,20 @@ def connect(name):
     if not flag.exists():
         run(name,'mcp','add',*(['--scope','user'] if name=='claude' else []),'eyupgulcu-is','--',str(py),str(scripts/'kopru.py'))
         flag.write_text('ok')
-    print('Giriş ve ilk kullanım için',name,'komutunu açın.')
+def start():
+    name=next((n for n in ('claude','codex') if (data/(n+'.ok')).exists() and shutil.which(n)),None)
+    if not name:raise SystemExit('Bağlı Claude Code veya Codex bulunamadı. Önce bash KUR.command çalıştırıp 1, 2 veya 3 seçin.')
+    sp.run([name,'eyupgulcu-is skillini kullan ve beni adim adim yonlendir'])
 def setup(test=False):
+    option='0' if test else input('1 Claude Code, 2 Codex, 3 ikisi, 0 yalnız tarama: ').strip()
+    if option not in ('0','1','2','3'):raise ValueError('0, 1, 2 veya 3 seçin')
     facts=data/'facts.md'
     if not facts.exists():shutil.copy2('profil.md',facts)
     config=data/'ayarlar.json'
-    if not config.exists() or (not test and yes('Tarama ayarları değişsin mi?')):
+    ask=not test and option=='0'  # ajan varsa şehir ve rolleri ilk sohbette o yazar
+    if not config.exists() or (ask and yes('Tarama ayarları değişsin mi?')):
         cfg={'sehir':'İstanbul','roller':['AI engineer','junior software developer'],'bolumler':'AB','gemini':'','saat_araligi':30,'sorgu_siniri':30}
-        if not test:
+        if ask:
             cfg['sehir']=input('Şehir (İstanbul): ').strip() or cfg['sehir']
             cfg['roller']=[x.strip() for x in input('Roller (virgülle ayırın, Enter = AI ve yazılım): ').split(',') if x.strip()] or cfg['roller']
             cfg['bolumler']=input('A Türkiye, B uzaktan, C Avrupa, E açık panolar (AB): ').strip().upper() or 'AB'
@@ -70,7 +76,6 @@ def setup(test=False):
     if test:
         assert plistlib.loads(schedule())['StartCalendarInterval']['Minute']==30
         return
-    option=input('1 Claude Code, 2 Codex, 3 ikisi, 0 yalnız tarama: ').strip()
     if option in ('1','3'):connect('claude')
     if option in ('2','3'):connect('codex')
     if yes('Her gün saat 03.30 taraması kurulsun mu?'):
@@ -80,9 +85,14 @@ def setup(test=False):
         run('plutil','-lint',plist)
         run('launchctl','bootstrap',domain,plist)
         print('LaunchAgent hazır.')
+    if option!='0' and any((data/(n+'.ok')).exists() for n in ('claude','codex')):
+        print("Kurulum bitti. Asistan önce CV'ni ister, sonra ilanları tarar. Daha sonra açmak için bash BASLAT.command")
+        if yes('Asistan şimdi açılsın mı?'):start()
+        return
     if yes('İlk tarama şimdi başlasın mı?'):run(py,scripts/'baslat.py','elle')
     print('Profil ve raporlar:',data)
     run('open',data)
 if __name__=='__main__':
     if '--remove' in sys.argv:uninstall()
+    elif '--start' in sys.argv:start()
     else:setup('--test' in sys.argv)

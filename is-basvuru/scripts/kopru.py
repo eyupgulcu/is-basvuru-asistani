@@ -153,7 +153,7 @@ async def kapat():
 async def test():
     try:
         c=await browser(True)
-        page=c.pages[0]
+        page=await c.new_page()  # taze profilde açılan karşılama sekmesi araya girmesin
         await page.set_content('<label>Rol<input></label><input type=file>')
         await alan_doldur(page.url,'Rol','Deneme')
         assert await page.locator('input').first.input_value()=='Deneme'

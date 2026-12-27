@@ -8,19 +8,28 @@ Windows ve macOS’ta ilanları takip etmek, kısa liste oluşturmak ve seçtiğ
 
 ## Mac kurulumu
 
-ZIP’i aç. Terminal’de paket klasörüne geçip `bash KUR.command` çalıştır. Kurulumdan sonra `bash SIMDI-TARA.command` ile ilk listeyi oluşturabilirsin. [Adım adım kurulum ve kaldırma](MAC.md).
+ZIP’i aç. Terminal’de paket klasörüne geçip `bash KUR.command` çalıştır. Kurulum bitince asistan açılır. Sonraki günlerde `bash BASLAT.command` kullan. [Adım adım kurulum ve kaldırma](MAC.md).
 
 ## Windows kurulumu
 
 1. Windows 10/11 x64 üzerinde ZIP’i kalıcı bir klasöre çıkar. Kurulum dosyalarını incele ve `KUR.cmd` dosyasını aç. Kurulum internet erişimi gerektirir.
-2. Şehir ve aradığın rolleri gir. İlk denemede Türkiye için `A`, Türkiye ve uzaktan işler için `AB` seç.
-3. Claude Code, Codex veya yalnız tarama modunu seç. Kurulum, eksik bağımlılıklar için uv ve gerekirse WinGet kullanır. Eksik ajan CLI’larını izin verirsen npm üzerinden kurar. Hesabına kendin giriş yap.
-4. İstersen 03.30 görevini etkinleştir. İlk liste için `SIMDI-TARA.cmd` dosyasını çalıştır ve `veri/son.html` dosyasını aç.
-5. `veri/facts.md` içine deneyimlerini yaz. Ajanı yeniden başlat ve paket klasöründe şu mesajla dene.
+2. Claude Code, Codex veya yalnız tarama modunu seç. Kurulum, eksik bağımlılıklar için uv ve gerekirse WinGet kullanır. Eksik ajan CLI’larını izin verirsen npm üzerinden kurar. Hesabına kendin giriş yap.
+3. İstersen 03.30 görevini etkinleştir.
+4. "Asistan şimdi açılsın mı?" sorusuna `E` de. Sonraki günlerde `BASLAT.cmd` dosyasını aç.
 
-> eyupgulcu-is skillini kullan. Son listeden profilime uyan üç ilanı gerekçeleriyle göster. Seçtiğim rol için bir CV taslağı hazırla. Henüz form doldurma, dosya yükleme veya başvuru gönderme.
+Yalnız tarama modunda şehir ve rolleri kurulum sorar. Listeyi `SIMDI-TARA.cmd` oluşturur, `veri/son.html` dosyasında görürsün.
 
-Mac’te de aynı ilk mesajı kullanabilirsin.
+## İlk açılışta ne olur?
+
+Komut veya prompt yazman gerekmez, asistan sırayla yönlendirir.
+
+1. CV’ni ister. CV’n yoksa eğitim, deneyim ve projelerini tek tek sorar.
+2. Aradığın rolleri, şehirleri ve şartlarını sorar, aramayı buna göre ayarlar.
+3. İlanları tarar, profiline göre puanlar ve en uygunlarını nedenleriyle gösterir.
+4. Seçtiğin her ilan için ayrı CV hazırlar ve başvuru formunu tarayıcıda doldurur. Claude Code kullanıyorsan [Claude eklentisi](https://claude.com/chrome) ile kendi Chrome’unda çalışır, yoksa paketin ayrı tarayıcısını kullanır. Giriş gereken yerde durur, girişi sen yaparsın. LinkedIn Kolay Başvuru ve birçok şirket formu desteklenir.
+5. Göndermeden önce sana gösterir ve onayını ister.
+
+Eski sürümü kullanıyorsan yeni dosyaları aynı klasörün üzerine çıkar ve kurulumu bir kez daha çalıştır. `veri/` klasörün korunur.
 
 ## Nasıl çalışır?
 

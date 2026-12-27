@@ -6,6 +6,7 @@
 !/KUR.cmd
 !/KALDIR.cmd
 !/TEST.cmd
+!/BASLAT.cmd
 !/SIMDI-TARA.cmd
 !/kur.ps1
 !/profil.md
@@ -25,6 +26,7 @@
 !/is-basvuru/scripts/tarama.py
 !/.gitattributes
 !/KUR.command
+!/BASLAT.command
 !/KALDIR.command
 !/SIMDI-TARA.command
 !/TEST.command
